@@ -1,0 +1,19 @@
+# Everything personal lives here and never leaves your computer
+private/
+out/
+
+# Safety net: generated or personal files that should not be committed
+*.pdf
+*.doc
+*.docx
+*.xlsx
+*.pptx
+*.png
+*.jpg
+*.jpeg
+.env
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/

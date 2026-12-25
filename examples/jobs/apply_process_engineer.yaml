@@ -1,0 +1,30 @@
+# FICTIONAL posting that should pass screening.
+company: Fictional Water Co.
+title: Junior Process Engineer
+location: Sampletown, ON
+url: https://example.com/jobs/1001
+job_id: "1001"
+pay: {min: 62000, max: 74000, period: year}
+years_required: 1
+must_have_credentials: [Driver's licence]
+requirements:
+  - {text: Run and improve pilot filtration units, tags: [membrane filtration, pilot plant operation, optimization]}
+  - {text: Analyse operating data, tags: [python, sql, data analysis]}
+  - {text: Keep process drawings current, tags: [autocad, p&id]}
+  - {text: Work with plant operators, tags: [operations, communication]}
+  - {text: Exposure to PLC systems, tags: [plc]}
+headline: Junior Process Engineer | Water Treatment and Data Analysis
+cover:
+  - >-
+    I am applying for the Junior Process Engineer role in Sampletown. I hold an MSc in Environmental
+    Engineering and spent two years running a pilot membrane unit, which is close to the work you describe.
+  - >-
+    I tested 18 operating settings over 14 weeks and cut backwash water use by 22% at the same filtrate
+    quality. During my co-op I grouped a year of pump repair tickets by cause and found that worn seals
+    explained 40% of them. That told the maintenance team which spare parts to stock.
+  - >-
+    I have not worked with PLC systems yet. I read P&IDs comfortably and learn fastest beside operators,
+    so I would welcome the training your posting mentions.
+description: |
+  We are looking for a junior process engineer to support pilot filtration units, analyse operating data
+  and keep drawings current. 0-1 years of experience. PLC training provided.

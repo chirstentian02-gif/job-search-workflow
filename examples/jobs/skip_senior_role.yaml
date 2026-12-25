@@ -1,0 +1,13 @@
+# FICTIONAL posting that should be skipped, with the reasons listed.
+company: Imaginary Pumps Ltd.
+title: Senior Pump Engineer
+location: Elsewhere, AB
+url: https://example.com/jobs/2002
+job_id: "2002"
+pay: {min: 20, max: 23, period: hour}
+years_required: 7
+must_have_credentials: [Millwright certificate]
+requirements: []
+cover: []
+description: |
+  Must hold a P.Eng. 7+ years of experience. Own vehicle required.

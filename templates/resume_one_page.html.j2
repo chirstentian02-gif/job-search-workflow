@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ person.name }} - Resume</title>
+<style>
+@page { size: {{ paper }}; margin: 13mm 16mm 10mm; }
+* { box-sizing:border-box; }
+body { margin:0; font:9.8pt/1.36 Montserrat,"Proxima Nova",Carlito,Calibri,"Noto Sans CJK SC","Microsoft YaHei",Arial,sans-serif; color:#1a1a1a; }
+header { text-align:center; margin-bottom:6pt; }
+h1 { font-size:23pt; line-height:1.1; margin:0 0 5pt; text-transform:uppercase; }
+.headline { font-weight:700; font-size:11.5pt; text-transform:uppercase; }
+.contact { font-size:8.9pt; margin-top:4pt; }
+.contact a { color:inherit; }
+h2 { font-size:12.5pt; text-transform:uppercase; border-bottom:.8pt solid #1a1a1a; margin:8pt 0 4pt; padding-bottom:1pt; }
+p { margin:0 0 2pt; }
+.role { margin-bottom:4pt; }
+.org { display:flex; justify-content:space-between; font-weight:700; }
+.dates { font-style:italic; font-weight:400; white-space:nowrap; }
+ul { margin:1pt 0 0; padding-left:16pt; }
+li { margin:0 0 1pt; }
+li b { color:#17406D; }
+.plain b { color:inherit; }
+</style></head><body>
+<header>
+  <h1>{{ person.name }}</h1>
+  <div class="headline">{{ headline }}</div>
+  <div class="contact">{{ person.location }} | {{ person.phone }} | {{ person.email }}{% for link in person.links or [] %} | <a href="{{ link.url }}">{{ link.url | replace("https://", "") }}</a>{% endfor %}</div>
+</header>
+<h2>{{ t.profile }}</h2><p>{{ summary | rich }}</p>
+{% macro roles(items) %}
+{% for r in items %}
+<div class="role"><strong>{{ r.title }}</strong>
+  <div class="org"><span>{{ r.org }}</span><span class="dates">{{ r.dates }}</span></div>
+  <ul>{% for b in r.bullets %}<li>{{ b | rich }}</li>{% endfor %}</ul></div>
+{% endfor %}
+{% endmacro %}
+<h2>{{ t.experience }}</h2>{{ roles(experience) }}
+{% if projects %}<h2>{{ t.projects }}</h2>{{ roles(projects) }}{% endif %}
+{% if p.publications %}<h2>{{ t.publications }}</h2>{% for x in p.publications %}<p>{{ x | rich }}</p>{% endfor %}{% endif %}
+<h2>{{ t.education }}</h2>
+{% for e in p.education %}<div class="org"><span>{{ e.degree }}</span><span class="dates">{{ e.dates }}</span></div>
+<p>{{ e.school }}{% if e.details %} | {{ e.details }}{% endif %}</p>{% endfor %}
+<h2>{{ t.skills }}</h2>
+<ul class="plain">{% for s in p.skills %}<li><b>{{ s.group }}:</b> {{ s["items"] | join(", ") }}</li>{% endfor %}
+{% if p.languages %}<li><b>{{ t.languages }}:</b> {{ p.languages | join("; ") }}</li>{% endif %}</ul>
+{% if p.activities %}<h2>{{ t.activities }}</h2><ul>{% for x in p.activities %}<li>{{ x | rich }}</li>{% endfor %}</ul>{% endif %}
+</body></html>

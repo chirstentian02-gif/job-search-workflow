@@ -1,0 +1,30 @@
+company: "COMPANY"
+title: "TITLE"
+location: ""
+url: ""
+job_id: ""
+posted: ""
+contact: ""                      # hiring manager name if you know it
+
+pay: {min: null, max: null, period: year}   # period: year | month | hour
+years_required: null             # the hard minimum, as a number
+must_have_credentials: []        # only what the posting calls mandatory
+
+# The 3 to 6 things this employer cares about most, in your own words.
+# Tags connect a requirement to skills and bullets in private/profile.yaml.
+requirements: []
+#  - {text: "Analyse operating data", tags: [python, data analysis]}
+
+# Optional tailoring. Remove the # to use a line.
+# headline: ""
+# summary: ""
+# include: []                    # bullet ids that must appear
+# exclude: []                    # bullet, role or project ids to leave out
+# bullets_per_role: 4
+# language: en                   # section headings: en | zh
+# profile: profile               # use private/<name>.yaml instead
+
+cover: []                        # 3 paragraphs: why this role, best evidence, honest gap
+
+description: |
+  Paste the full posting here.

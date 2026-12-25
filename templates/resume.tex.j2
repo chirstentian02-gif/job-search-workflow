@@ -1,0 +1,94 @@
+% Compile with pdfLaTeX (the Overleaf default). No extra files needed.
+\documentclass[10pt]{article}
+\usepackage[<% if paper == "A4" %>a4paper<% else %>letterpaper<% endif %>,top=12mm,bottom=12mm,left=13mm,right=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\fi
+\IfFileExists{carlito.sty}
+  {\usepackage[sfdefault,lf]{carlito}}
+  {\usepackage[scaled]{helvet}\renewcommand{\familydefault}{\sfdefault}}
+\usepackage{xcolor,enumitem,titlesec,textcomp,needspace}
+\usepackage[none]{hyphenat}
+\usepackage[hidelinks]{hyperref}
+\definecolor{accent}{HTML}{1F4E8C}
+\definecolor{body}{HTML}{1C2430}
+\definecolor{muted}{HTML}{6B7480}
+\color{body}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.08}
+\sloppy
+\titleformat{\section}{\color{accent}\bfseries\large}{}{0pt}{\MakeUppercase}[\vspace{-6pt}{\color{accent}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\setlist[itemize]{leftmargin=11pt,label=\textbullet,topsep=1pt,itemsep=0.5pt,parsep=0pt}
+% \entry{Title}{Organisation}{Dates}, \skill{Group}{Items}, \key{highlighted result}
+\newcommand{\entry}[3]{\needspace{4\baselineskip}\vspace{4pt}{\bfseries\color{black}#1}\ \ |\ \ {\small #2}\hfill\mbox{\small\color{muted}#3}\par\nopagebreak}
+\newcommand{\skill}[2]{{\bfseries\color{black}#1:} #2\par\vspace{2pt}}
+\newcommand{\key}[1]{{\bfseries\color{accent}#1}}
+\begin{document}
+\raggedright
+\begin{minipage}[t]{0.55\linewidth}
+  {\fontsize{25}{28}\selectfont\bfseries\color{black}\MakeUppercase{<< person.name|tex >>}}\\[5pt]
+  {\color{accent}\bfseries\small << headline|tex >>}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}
+  \raggedleft\small
+  << person.location|tex >> \textperiodcentered{} << person.phone|tex >>\\
+  \href{mailto:<< person.email >>}{<< person.email|tex >>}
+<% for link in person.links or [] %>
+  \textperiodcentered{} \href{<< link.url >>}{\color{accent}<< link.label|tex >>}
+<% endfor %>
+<% for line in person.status_lines or [] %>
+  \\ << line|tex >>
+<% endfor %>
+\end{minipage}
+
+\vspace{4pt}{\color{accent}\rule{\linewidth}{1.2pt}}\vspace{4pt}
+
+<< summary|tex >>
+
+\section*{<< t.skills >>}
+<% for s in p.skills %>
+\skill{<< s.group|tex >>}{<< s["items"]|join(", ")|tex >>}
+<% endfor %>
+<% if p.languages %>
+\skill{<< t.languages >>}{<< p.languages|join("; ")|tex >>}
+<% endif %>
+<% macro roles(items) %>
+<% for r in items %>
+\entry{<< r.title|tex >>}{<< r.org|tex >>}{<< r.dates|tex >>}
+\begin{itemize}
+<% for b in r.bullets %>
+  \item << b|tex >>
+<% endfor %>
+\end{itemize}
+<% endfor %>
+<% endmacro %>
+
+\section*{<< t.experience >>}
+<< roles(experience) >>
+<% if projects %>
+\section*{<< t.projects >>}
+<< roles(projects) >>
+<% endif %>
+\section*{<< t.education >>}
+<% for e in p.education %>
+\entry{<< e.degree|tex >>}{<< e.school|tex >>}{<< e.dates|tex >>}
+<% if e.details %>
+{\color{muted}\small << e.details|tex >>}\par
+<% endif %>
+<% endfor %>
+<% if p.publications %>
+\section*{<< t.publications >>}
+<% for x in p.publications %>
+<< x|tex >>\par
+<% endfor %>
+<% endif %>
+<% if p.activities %>
+\section*{<< t.activities >>}
+\begin{itemize}
+<% for x in p.activities %>
+  \item << x|tex >>
+<% endfor %>
+\end{itemize}
+<% endif %>
+\end{document}

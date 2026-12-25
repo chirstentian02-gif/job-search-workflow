@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{ lang }}"><head><meta charset="utf-8"><title>{{ person.name }} - Resume</title>
+<style>
+@page { size: {{ paper }}; margin: 12mm 13mm; }
+:root { --accent:#1F4E8C; --body:#1C2430; --muted:#6B7480; --sub:#4A5360; }
+* { box-sizing:border-box; }
+body { margin:0; font:10.2pt/1.42 Carlito,Calibri,"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",Arial,sans-serif; color:var(--body); }
+a { color:var(--accent); }
+header { display:flex; justify-content:space-between; gap:8mm; border-bottom:1.2pt solid var(--accent); padding-bottom:6pt; margin-bottom:6pt; }
+h1 { font-size:25pt; line-height:1.1; margin:0 0 5pt; color:#111; letter-spacing:.4pt; text-transform:uppercase; }
+.headline { color:var(--accent); font-weight:700; font-size:10pt; }
+.contact { text-align:right; font-size:9.2pt; line-height:1.5; }
+h2 { color:var(--accent); font-size:11.5pt; text-transform:uppercase; border-bottom:.7pt solid var(--accent); margin:10pt 0 4pt; padding-bottom:2pt; break-after:avoid; }
+p { margin:0 0 3pt; }
+.role { margin-top:6pt; }
+.top { display:flex; justify-content:space-between; gap:6mm; align-items:baseline; break-after:avoid; }
+.top strong { color:#111; font-size:10.8pt; }
+.org { font-size:9.6pt; }
+.dates { color:var(--muted); font-size:9.2pt; white-space:nowrap; }
+ul { margin:2pt 0 0; padding-left:13pt; }
+li { margin:0 0 1.6pt; break-inside:avoid; }
+li b, .summary b { color:var(--accent); }
+.skill b { color:#111; }
+.note { color:var(--sub); font-size:9.6pt; }
+.photo { width:24mm; height:32mm; object-fit:cover; }
+</style></head><body>
+<header>
+  <div><h1>{{ person.name }}</h1><div class="headline">{{ headline }}</div></div>
+  <div class="contact">
+    {{ person.location }} · {{ person.phone }} · <a href="mailto:{{ person.email }}">{{ person.email }}</a><br>
+    {% for link in person.links or [] %}<a href="{{ link.url }}">{{ link.label }}</a>{{ " · " if not loop.last }}{% endfor %}
+    {% for line in person.status_lines or [] %}<br>{{ line }}{% endfor %}
+  </div>
+  {% if photo %}<img class="photo" src="{{ photo }}" alt="">{% endif %}
+</header>
+<p class="summary">{{ summary | rich }}</p>
+
+<h2>{{ t.skills }}</h2>
+{% for s in p.skills %}<p class="skill"><b>{{ s.group }}:</b> {{ s["items"] | join(", ") }}</p>
+{% endfor %}
+{% if p.languages %}<p class="skill"><b>{{ t.languages }}:</b> {{ p.languages | join("; ") }}</p>{% endif %}
+
+{% macro roles(items) %}
+{% for r in items %}
+<div class="role">
+  <div class="top"><span><strong>{{ r.title }}</strong>{% if r.org %} <span class="org">&nbsp;|&nbsp; {{ r.org }}</span>{% endif %}</span><span class="dates">{{ r.dates }}</span></div>
+  <ul>{% for b in r.bullets %}<li>{{ b | rich }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+{% endmacro %}
+<h2>{{ t.experience }}</h2>
+{{ roles(experience) }}
+{% if projects %}<h2>{{ t.projects }}</h2>{{ roles(projects) }}{% endif %}
+
+<h2>{{ t.education }}</h2>
+{% for e in p.education %}
+<div class="role"><div class="top"><span><strong>{{ e.degree }}</strong></span><span class="dates">{{ e.dates }}</span></div>
+<div class="note">{{ e.school }}{% if e.details %} | {{ e.details }}{% endif %}</div></div>
+{% endfor %}
+{% if p.publications %}<h2>{{ t.publications }}</h2>{% for x in p.publications %}<p>{{ x | rich }}</p>{% endfor %}{% endif %}
+{% if p.activities %}<h2>{{ t.activities }}</h2><ul>{% for x in p.activities %}<li>{{ x | rich }}</li>{% endfor %}</ul>{% endif %}
+</body></html>

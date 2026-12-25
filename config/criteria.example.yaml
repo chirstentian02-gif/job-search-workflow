@@ -1,0 +1,16 @@
+# Requirement criteria. A skip rule ends the review; a caution asks you to look again.
+min_annual_pay: 50000            # hourly pay is compared at 2,080 hours a year
+max_years_required: 2
+locations: [ON, NS, Remote]      # empty list = anywhere
+
+credentials_held: [Driver's licence]
+
+skip_phrases:                    # hard stops you would never meet
+  - citizens only
+  - must hold a p.eng
+  - own vehicle required
+caution_phrases:                 # read these twice
+  - commission
+  - unpaid
+  - security clearance
+  - shift work

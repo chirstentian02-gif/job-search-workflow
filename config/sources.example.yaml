@@ -1,0 +1,10 @@
+# Every site is combined with every query and location. Open the links in your own browser.
+posted_within_days: 7
+queries: [junior environmental engineer, process engineer new grad, water treatment technologist]
+locations: ["Ontario, Canada", "Nova Scotia, Canada"]
+sites:
+  - name: LinkedIn
+    url: "https://www.linkedin.com/jobs/search/?keywords={query}&location={location}&f_TPR=r{seconds}"
+  - name: Indeed
+    url: "https://ca.indeed.com/jobs?q={query}&l={location}&fromage={days}"
+  # Add company career pages or local boards. {query}, {location}, {days} and {seconds} are filled in.

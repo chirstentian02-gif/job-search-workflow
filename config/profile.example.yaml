@@ -1,0 +1,102 @@
+# FICTIONAL sample. Copy it with `python -m jobflow init`, then edit private/profile.yaml.
+# This is your single source of truth: if a fact is not here, it does not go in a resume.
+paper: Letter                    # Letter | A4
+
+person:
+  name: Alex Sample
+  headline: Environmental Engineering Graduate | Water Treatment and Data Analysis
+  location: Sampletown, ON
+  phone: (000) 555-0100
+  email: alex.sample@example.com
+  links:
+    - {label: LinkedIn Profile, url: "https://www.linkedin.com/in/example"}
+  status_lines: [Open to relocation]
+  photo: ""                      # for example private/photo.jpg, where a photo is customary
+
+summary: >-
+  Environmental engineering graduate with two years of pilot-scale water treatment research.
+  Combines hands-on testing with Python analysis, and explains results clearly to operators and managers.
+
+# `items` are printed as written. Tags in a job file match them without regard to case.
+skills:
+  - group: Water treatment
+    items: [Membrane filtration, Jar testing, Coagulation, Pilot plant operation]
+  - group: Programming and data
+    items: [Python, SQL, Excel, Statistics, Git]
+  - group: Laboratory
+    items: [Turbidity, TOC analysis, Calibration, Lab safety]
+  - group: Design tools
+    items: [AutoCAD, EPANET]
+
+# Newest first. Every bullet needs an id, tags, and a source you can point to.
+# **Double stars** highlight the result. `source` is for you and is never printed.
+experience:
+  - id: research
+    title: Graduate Researcher
+    org: Example University, Water Lab
+    dates: 01/20 – 12/21
+    bullets:
+      - id: r-pilot
+        text: "Ran a pilot membrane unit for 14 weeks and tested 18 operating settings, cutting backwash water use by **22%** at the same filtrate quality."
+        tags: [membrane filtration, pilot plant operation, optimization]
+        source: thesis, chapter 4
+      - id: r-python
+        text: "Wrote Python scripts that cleaned sensor logs and flagged fouling events, replacing about **3 hours** of manual work a week."
+        tags: [python, data analysis, automation]
+        source: lab repository and weekly log
+      - id: r-lab
+        text: "Measured turbidity and TOC on **400+ samples** and kept calibration records for four instruments."
+        tags: [laboratory, turbidity, toc analysis, calibration]
+        source: sample register
+      - id: r-report
+        text: "Presented monthly findings to a municipal partner and turned operator questions into the next round of tests."
+        tags: [communication, reporting]
+        source: meeting notes
+  - id: coop
+    title: Process Engineering Co-op
+    org: Example Utilities Inc.
+    dates: 05/18 – 08/18
+    bullets:
+      - id: c-tickets
+        text: "Grouped a year of pump repair tickets by cause and found that worn seals explained **40%** of them, which set the spare-parts order."
+        tags: [data analysis, excel, troubleshooting, operations]
+        source: co-op report, table 2
+      - id: c-drawings
+        text: "Updated 25 P&IDs in AutoCAD after walking the lines with operators."
+        tags: [autocad, p&id, documentation, operations]
+        source: drawing register
+  - id: ta
+    title: Teaching Assistant
+    org: Example University, Fluid Mechanics
+    dates: 09/20 – 12/20
+    bullets:
+      - id: t-tutorial
+        text: "Marked weekly problem sets and ran a review session before each of the three exams."
+        tags: [communication, teaching, fluid mechanics]
+        source: course schedule
+
+projects:
+  - id: network
+    title: Pipe Network Study
+    org: Course project
+    dates: "2019"
+    bullets:
+      - id: p-epanet
+        text: "Modelled a 40-node network in EPANET and compared three pump schedules on energy use and minimum pressure."
+        tags: [epanet, hydraulics, optimization]
+        source: project report
+
+education:
+  - {degree: MSc in Environmental Engineering, school: "Example University, Sampletown", dates: 01/20 – 12/21, details: ""}
+  - {degree: BEng in Civil Engineering, school: "Sample College, Sampletown", dates: 09/15 – 04/19, details: ""}
+
+publications: []
+languages: [English, French]
+activities:
+  - "Volunteer, community river clean-up"
+
+cover_closing: >-
+  I can start full-time immediately and am open to relocation. Thank you for your consideration.
+
+# `check` fails if any of these words appears in a finished file.
+never_claim: [P.Eng., Six Sigma, SCADA programming]

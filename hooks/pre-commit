@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stops a commit that contains personal data. Enable once: git config core.hooksPath hooks
+if command -v python3 >/dev/null 2>&1; then exec python3 -m jobflow scan; fi
+exec python -m jobflow scan
